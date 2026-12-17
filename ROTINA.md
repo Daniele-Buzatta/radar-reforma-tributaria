@@ -14,7 +14,7 @@ Estrutura:
 - `painel`: `ultimaVerificacao` (ISO com `-03:00`), `novidadesHoje` (número), `resumo` (texto, `\n` para quebras), `historico` (lista de `{data, novidades, obs}`).
 - `atualizacoes`: novidades. Campos: `id`, `data` (data da publicação, AAAA-MM-DD), `registradoEm` (data de hoje), `categoria`, `orgao`, `titulo`, `texto`, `ato` (opcional), `fonte`, `url`, `fonteOficial` (true/false).
   Itens da carga inicial têm `"inicial": true`; **itens novos não levam esse campo** (é o que faz aparecer a etiqueta "Novo").
-  Categorias em uso: Receita Federal, CGIBS, Documentos fiscais, Simples Nacional, Legislação, TCU, Congresso, Cadastros, Transporte e combustíveis, Transporte de passageiros. Crie outra só se nenhuma servir.
+  Categorias em uso: Receita Federal, CGIBS, Documentos fiscais, Simples Nacional, Legislação, TCU, STF, Congresso, Cadastros, Transporte e combustíveis, Transporte de passageiros. Crie outra só se nenhuma servir.
 - `temas`: situação por tema. Campos: `id`, `tema`, `status` (`definido`, `tramitacao`, `pendente`, `implantacao`, `andamento`), `situacao`, `fontes` (lista de `{nome, url}`), `ordem`, `atualizadoEm`.
 - `cronograma`: `id`, `data`, `evento`, `curto` (até ~50 caracteres, aparece em "Próximos prazos"), `fonte`, `url`, `fonteOficial`.
 - `normas`: `id`, `ato`, `data`, `ementa`, `situacao`, `url`, `obs` (opcional).
@@ -77,6 +77,7 @@ O `resumo` do painel também é em linguagem simples, para empresários em geral
 15. ANP · Preços de combustíveis (ver seção "Preço do diesel")
 16. Receita Federal · página principal da Reforma Tributária do Consumo (legislação, perguntas e respostas, cronogramas, documentos técnicos): https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/acoes-e-programas/reforma-tributaria-do-consumo
 14. Planalto · LC 214/2025 compilada: https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm
+17. STF · Notícias: https://noticias.stf.jus.br (ações e julgamentos sobre a EC 132/2023, a LC 214/2025, a LC 227/2026, o IBS, a CBS e o Imposto Seletivo; se a página não abrir, WebSearch com `allowed_domains` ["stf.jus.br"] e termos como "reforma tributária", "LC 214", "IBS", "CBS")
 
 **Consulte canal por canal.** Para cada um dos canais acima, faça ao menos uma consulta: WebFetch na página e, se ela não abrir, WebSearch com `allowed_domains` do próprio site (ex.: "CBS IBS" + mês atual). Não encerre a verificação com uma ou duas buscas gerais.
 Procure também atos dos últimos 60 dias que ainda não estejam no painel (portarias, portarias conjuntas, resoluções do CGIBS, atos conjuntos, decretos, notas técnicas).
@@ -133,7 +134,7 @@ Use o conteúdo dela **só como pista**:
 
 - Publicação sobre a reforma tributária do consumo (IBS, CBS, Imposto Seletivo, CGIBS, documentos fiscais, Simples Nacional na reforma, transição) com data **posterior à última verificação**, ou anterior mas que ainda não esteja no painel.
 - Antes de incluir, compare com `atualizacoes` por `url`, `titulo` e assunto. Nada de duplicata.
-- Só fontes oficiais (gov.br, leg.br, tcu.gov.br, in.gov.br, cgibs.gov.br, planalto.gov.br, Agência Gov). Fonte não oficial só quando trouxer ato oficial ainda não localizado; nesse caso `fonteOficial: false` e o campo `ato` diz o que conferir.
+- Só fontes oficiais (gov.br, leg.br, tcu.gov.br, in.gov.br, cgibs.gov.br, planalto.gov.br, stf.jus.br, Agência Gov). Fonte não oficial só quando trouxer ato oficial ainda não localizado; nesse caso `fonteOficial: false` e o campo `ato` diz o que conferir.
 
 ## Como escrever
 
