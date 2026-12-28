@@ -154,6 +154,18 @@ Use o conteúdo dela **só como pista**:
 - Ato normativo novo e estruturante (lei complementar, decreto, resolução do CGIBS, resolução do Senado sobre alíquota) → adicione a `normas`.
 - Não apague itens antigos.
 
+## Quando uma data ou regra mudar (revisão geral obrigatória)
+
+Se uma novidade adiar, antecipar ou alterar uma data, alíquota ou regra, não basta incluir a novidade. Na mesma verificação, revise o painel inteiro:
+- `temas` (`simples` e `situacao`), `cronograma`, `guias`, `glossario` e `resumo`: corrija a data ou regra antiga. Prazo futuro que deixou de existir sai do `cronograma`.
+- `atualizacoes` antigas: não reescreva a notícia. Preencha o campo `aviso` (1 frase curta, com a informação que vale agora). Ele aparece no balão como "Atualização: ...".
+- Textos fixos do HTML, como os do simulador do diesel: você não altera o HTML. Se algum ficou desatualizado, avise no resumo final da execução e no `obs` do histórico.
+- Leia a notícia inteira, inclusive perguntas e respostas, e leve para `simples` o que exige ação da empresa e a data mais próxima.
+- Confira os prazos dos documentos fiscais em https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/acoes-e-programas/reforma-tributaria-do-consumo/orientacoes-da-reforma-tributaria/cronograma
+
+Situação em 28/12/2026: cobrança da CBS, do IBS e do Imposto Seletivo a partir de 01/03/2027, por acordo homologado pelo relator no STF e ainda sujeito a referendo do Plenário. Procure o resultado do referendo em toda verificação. Se o Plenário não confirmar, faça a revisão geral acima e trate como prioridade do `resumo`.
+O comunicado conjunto RFB/CGIBS foi publicado em dois endereços, Ministério da Fazenda (23/12/2026) e Receita Federal (24/12/2026). É a mesma notícia: não inclua de novo.
+
 ## Painel
 
 - `ultimaVerificacao`: a hora real de agora em Brasília. Obtenha com `TZ=America/Sao_Paulo date +%Y-%m-%dT%H:%M:%S-03:00` (nunca estime a hora).
